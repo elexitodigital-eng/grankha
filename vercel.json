@@ -32,5 +32,12 @@
       "source": "/googlec2e45e8990a69adf.html",
       "destination": "/google-verify.txt"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/supabase-ping",
+      "schedule": "0 5 * * *"
+    }
   ]
 }
+
