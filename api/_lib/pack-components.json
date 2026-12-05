@@ -1,0 +1,66 @@
+{
+  "PACK-02": [
+    {
+      "sku": "PAWH-02",
+      "qty": 1
+    },
+    {
+      "sku": "PawL-05",
+      "qty": 1
+    }
+  ],
+  "PACK-01": [
+    {
+      "sku": "PAWH-06",
+      "qty": 1
+    },
+    {
+      "sku": "PawL-09",
+      "qty": 1
+    }
+  ],
+  "PACK-04": [
+    {
+      "sku": "PawB-02",
+      "qty": 1
+    },
+    {
+      "sku": "PAWFB-03",
+      "qty": 1
+    }
+  ],
+  "PACK-03": [
+    {
+      "sku": "PAWFB-08",
+      "qty": 1
+    },
+    {
+      "sku": "PAWFB-09",
+      "qty": 1
+    },
+    {
+      "sku": "PAWFB-07",
+      "qty": 1
+    }
+  ],
+  "PACK-06": [
+    {
+      "sku": "PAWFB-08",
+      "qty": 1
+    },
+    {
+      "sku": "PAWFB-09",
+      "qty": 2
+    }
+  ],
+  "PACK-05": [
+    {
+      "sku": "PawB-10",
+      "qty": 1
+    },
+    {
+      "sku": "PAWFB-05",
+      "qty": 1
+    }
+  ]
+}
