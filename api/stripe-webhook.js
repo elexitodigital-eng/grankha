@@ -37,6 +37,11 @@ const { sendEmail } = require("./_lib/mail");
 // --------------------------------------------------------------------------
 const { orderEmail, saleEmail } = require("./_lib/emails");
 
+// Pedido automático a AW Dropshipping (ver api/_lib/aw.js). Si no hay token
+// o AW falla, fulfillOrder devuelve el error sin lanzar: el pedido queda
+// en "pagados sin enviar al proveedor" y se pasa a mano desde el panel.
+const { fulfillOrder } = require("./_lib/aw");
+
 function send(res, status, body) {
   res.statusCode = status;
   if (body !== undefined) res.setHeader("Content-Type", "application/json");
@@ -81,8 +86,22 @@ module.exports = async (req, res) => {
         .update({ status: "paid", stripe_payment_intent: String(s.payment_intent || "") })
         .eq("stripe_session_id", s.id)
         .select(`reference, customer, shipping_method, shipping_price, subtotal, vat_included,
-                 donation, total, currency, order_items(name, sku, qty, unit_price)`)
+                 donation, total, currency, supplier_order_id, raw_payload,
+                 order_items(name, sku, qty, unit_price)`)
         .maybeSingle();
+
+      // Pedido automático a AW: si aún no se envió al proveedor, crearlo.
+      if (o && !o.supplier_order_id) {
+        const rAW = await fulfillOrder(o);
+        if (rAW.ok) {
+          await supa.from("orders")
+            .update({ supplier_order_id: rAW.supplier_order_id })
+            .eq("reference", o.reference);
+          console.log(`[AW] ${o.reference} → pedido AW ${rAW.supplier_order_id}${rAW.submitted ? " enviado al almacén" : " creado, SIN enviar al almacén"}`);
+        } else if (!rAW.skipped) {
+          console.error(`[AW] ${o.reference} no se pudo crear en AW: ${rAW.error} · queda para pasar a mano`);
+        }
+      }
 
       const email = (o && o.customer && o.customer.email) || (s.customer_details && s.customer_details.email);
       if (o && email) {
