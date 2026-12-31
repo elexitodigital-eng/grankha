@@ -38,7 +38,7 @@ function send(res, status, headers, body) {
 
 module.exports = async (req, res) => {
   const headers = {
-    "Access-Control-Allow-Origin": process.env.ALLOWED_ORIGIN || req.headers.origin || "*",
+    "Access-Control-Allow-Origin": (process.env.ALLOWED_ORIGIN || (["https://grankha.roadshop.online","https://grankha.vercel.app"].includes(req.headers.origin) ? req.headers.origin : "https://grankha.roadshop.online")),
     "Access-Control-Allow-Headers": "content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Content-Type": "application/json",
